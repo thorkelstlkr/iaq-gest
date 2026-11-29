@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import type { ReactElement } from 'react';
 import type { Modul } from '../shared/permisos';
-import { Avisos, Confirmacions, ExerciciContext } from './components/ui';
+import { Avisos, Confirmacions, ExerciciContext, avisa, confirma } from './components/ui';
+import { PaginaExtensio, camiExtensio, textDe, useExtensions } from './extensions';
 import { DEMO } from './mode';
 import { ImpressioCarnets } from './components/Carnet';
 import { Acces } from './components/Acces';
@@ -102,6 +103,21 @@ const MENU: GrupMenu[] = [
   },
 ];
 
+/** Afegeix al menú les entrades de les extensions instal·lades: al grup que demanen o a «Extensions». */
+function ambExtensions(menu: GrupMenu[], extensions: ReturnType<typeof useExtensions>['extensions']): GrupMenu[] {
+  if (!extensions.length) return menu;
+  const grups = menu.map((g) => ({ ...g, elements: [...g.elements] }));
+  const propi: GrupMenu = { id: 'extensions', titol: t("Extensions"), icona: '✚', elements: [] };
+  for (const e of extensions) {
+    for (const m of e.menu) {
+      const element = { a: camiExtensio(e.id, m.pagina), text: textDe(m.text), modul: e.modul };
+      (grups.find((g) => g.id === m.grup && g.id !== 'inici') ?? propi).elements.push(element);
+    }
+  }
+  if (propi.elements.length) grups.splice(grups.length - 1, 0, propi);
+  return grups;
+}
+
 function exerciciInicial() {
   try {
     const e = Number(localStorage.getItem('exercici'));
@@ -131,7 +147,20 @@ export default function App() {
 function Aplicacio({ surt }: { surt: () => void }) {
   const { config, usuari, pot } = useEntitat();
   const permes = (m: Modul | null) => m === null || pot(m);
-  const menu = MENU.map((g) => ({ ...g, elements: g.elements.filter((m) => permes(m.modul)) })).filter((g) => g.elements.length);
+  const { extensions } = useExtensions();
+  const menu = ambExtensions(MENU, extensions)
+    .map((g) => ({ ...g, elements: g.elements.filter((m) => permes(m.modul)) }))
+    .filter((g) => g.elements.length);
+  const navega = useNavigate();
+  // Pont per a les pàgines de les extensions (public/iaq-extensio.js).
+  useEffect(() => {
+    const w = window as unknown as { __iaqAvisa?: typeof avisa; __iaqConfirma?: typeof confirma };
+    w.__iaqAvisa = avisa;
+    w.__iaqConfirma = confirma;
+    const f = (e: Event) => navega(String((e as CustomEvent).detail));
+    window.addEventListener('iaq-navega', f);
+    return () => window.removeEventListener('iaq-navega', f);
+  }, [navega]);
   // Pàgina inicial: el tauler si s'hi té accés; si no, la primera secció permesa.
   const inici = menu[0]?.elements[0]?.a ?? '/configuracio';
   const ruta = (modul: Modul | null, element: ReactElement) => (permes(modul) ? element : <Navigate to={inici} replace />);
@@ -238,6 +267,7 @@ function Aplicacio({ surt }: { surt: () => void }) {
             <Route path="/ajuda" element={<Ajuda />} />
             <Route path="/ajuda/:article" element={<Ajuda />} />
             <Route path="/configuracio" element={<Configuracio />} />
+            <Route path="/extensions/:id/*" element={<PaginaExtensio extensions={extensions} />} />
             <Route path="*" element={<p>{t("Pàgina no trobada.")}</p>} />
           </Routes>
         </main>

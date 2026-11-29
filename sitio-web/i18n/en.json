@@ -136,5 +136,8 @@
  "licencia MIT": "MIT licence",
  ". Creado por la Associació I ara qué? (Pollença, Mallorca).": ". Created by the Associació I ara qué? (Pollença, Mallorca).",
  "Descargas": "Downloads",
- "Una persona consulta IAQ Gest en el móvil en una terraza, junto a un café y una libreta con la planificación de la asociación": "A person checks IAQ Gest on their phone at a café terrace, next to a coffee and a notebook with the association's plans"
+ "Una persona consulta IAQ Gest en el móvil en una terraza, junto a un café y una libreta con la planificación de la asociación": "A person checks IAQ Gest on their phone at a café terrace, next to a coffee and a notebook with the association's plans",
+ "Extensiones opcionales: módulos propios que cada entidad instala solo si los necesita": "Optional extensions: your own modules, installed only by the organisations that need them",
+ "¿Se puede ampliar con funciones propias de mi entidad?": "Can I add features specific to my organisation?",
+ "Sí. Las extensiones son módulos opcionales que no forman parte del programa: se instalan desde Configuración con un fichero .iaqext (por ejemplo, el archivo o el catálogo propio de una entidad) y añaden sus páginas al menú. Cada entidad instala solo las que necesita, y cualquiera puede crear una nueva.": "Yes. Extensions are optional modules that are not part of the program: they are installed from Settings with an .iaqext file (for example, an organisation’s own archive or catalogue) and add their pages to the menu. Each organisation installs only the ones it needs, and anyone can create a new one."
 }

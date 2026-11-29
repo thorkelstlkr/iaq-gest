@@ -2410,3 +2410,42 @@ pre.xml {
     font-weight: 600;
   }
 }
+
+/* Extensions (mòduls opcionals): la pàgina de l'extensió va dins un marc que s'ajusta al contingut. */
+.marc-extensio {
+  display: block;
+  width: 100%;
+  min-height: 70vh;
+  border: 0;
+  background: transparent;
+}
+html.dins-iaq,
+html.dins-iaq body {
+  background: transparent;
+}
+html.dins-iaq body {
+  margin: 0;
+  overflow: hidden;
+}
+.llista-extensions {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+.llista-extensions li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--vora);
+  border-radius: 10px;
+  background: var(--superficie);
+}
+.llista-extensions li > div:first-child {
+  flex: 1 1 18rem;
+  min-width: 0;
+}

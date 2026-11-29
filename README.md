@@ -124,6 +124,10 @@ Si l'usuari existeix, se'n canvia la contrasenya, passa a ser administrador i es
 - **Configuració** de tot el que és propi de l'entitat, usuaris del programa i còpia de seguretat.
 - **Perfils d'usuari**: Administració, Junta/Secretaria, Tresoreria i Comunicació (per a un community manager, sense accés a dades personals ni comptes).
 
+**Extensions (mòduls opcionals)**
+- Eines pròpies d'una entitat que no formen part del programa (un arxiu, un catàleg…) s'instal·len a part des de **Configuració → Extensions** amb un fitxer `.iaqext`, i n'afegeixen les pàgines al menú. Respecten els perfils d'accés i es poden desactivar o desinstal·lar sense perdre'n les dades.
+- Un paquet `.iaqext` és un JSON `{ format: "iaq-extensio", manifest, fitxers }`: el manifest diu l'identificador, el nom, la versió (i la mínima del programa), el mòdul de permisos i les entrades del menú; `servidor.mjs` exporta `registra(ctx)`, que hi crea les seves taules i rutes (API a `/api/ext/<id>/…`); `ui/` són les pàgines, que poden incloure `/iaq-extensio.js` per tenir l'aspecte del programa i l'objecte `IAQ` (`IAQ.get`, `IAQ.post`, `IAQ.avisa`…). Detalls a `server/extensions.ts` i `public/iaq-extensio.js`. Es desen a `<carpeta de dades>/extensions/<id>/`.
+
 ## Protecció de dades i seguretat
 
 L'aplicació conté dades personals de socis (incloent-hi menors). Mesures que hi ha:

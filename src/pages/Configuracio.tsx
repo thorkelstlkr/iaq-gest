@@ -9,6 +9,7 @@ import { Correu, Etiquetes, Finalitats, Usuaris } from './ConfiguracioAvancada';
 import { Carnet } from '../components/Carnet';
 import { CopiaSeguretat } from '../components/operacions/CopiaSeguretat';
 import { AccesRemot } from '../components/operacions/AccesRemot';
+import { Extensions } from '../components/operacions/Extensions';
 import type { PlantillaCarnet } from '../components/Carnet';
 import { PLANTILLA, redueixImatge } from '../imatges';
 import type { Categoria, Compte, Config, TipusQuota } from '../../shared/types';
@@ -22,13 +23,14 @@ const PESTANYES = [
   { id: 'usuaris', text: t("Usuaris") },
   { id: 'copia', text: t("Còpia de seguretat") },
   { id: 'remot', text: t("Accés remot") },
+  { id: 'extensions', text: t("Extensions") },
 ] as const;
 type Pestanya = (typeof PESTANYES)[number]['id'];
 
 export default function Configuracio() {
   const { pot } = useEntitat();
   // Sense accés a la configuració, només es pot canviar la pròpia contrasenya.
-  const visibles = PESTANYES.filter((p) => (pot('config') || p.id === 'usuaris') && (!DEMO || (p.id !== 'copia' && p.id !== 'remot')));
+  const visibles = PESTANYES.filter((p) => (pot('config') || p.id === 'usuaris') && (!DEMO || (p.id !== 'copia' && p.id !== 'remot' && p.id !== 'extensions')));
   const [pestanya, setPestanya] = useState<Pestanya>(visibles[0].id);
   return (
     <>
@@ -69,6 +71,7 @@ export default function Configuracio() {
       {pestanya === 'usuaris' && <Usuaris />}
       {pestanya === 'copia' && <CopiaSeguretat />}
       {pestanya === 'remot' && <AccesRemot />}
+      {pestanya === 'extensions' && <Extensions />}
     </>
   );
 }

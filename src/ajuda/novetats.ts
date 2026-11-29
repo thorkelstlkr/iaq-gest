@@ -9,6 +9,15 @@ export interface Novetat {
 
 export const NOVETATS: Novetat[] = [
   {
+    data: '2026-11-29',
+    titol: { ca: 'Extensions: mòduls opcionals', es: 'Extensiones: módulos opcionales', en: 'Extensions: optional modules' },
+    punts: [
+      { ca: 'Nova pestanya Configuració → Extensions per instal·lar mòduls que no formen part del programa (fitxers .iaqext), com l’arxiu o el catàleg propi d’una entitat. Les seves pàgines s’afegeixen al menú.', es: 'Nueva pestaña Configuración → Extensiones para instalar módulos que no forman parte del programa (ficheros .iaqext), como el archivo o el catálogo propio de una entidad. Sus páginas se añaden al menú.', en: 'New Settings → Extensions tab to install modules that are not part of the program (.iaqext files), such as an organisation’s own archive or catalogue. Their pages are added to the menu.' },
+      { ca: 'Cada extensió respecta els perfils d’accés, es pot desactivar o desinstal·lar sense perdre’n les dades i es desa a les còpies de seguretat com la resta.', es: 'Cada extensión respeta los perfiles de acceso, se puede desactivar o desinstalar sin perder sus datos y se guarda en las copias de seguridad como el resto.', en: 'Each extension respects access profiles, can be disabled or uninstalled without losing its data, and is included in backups like everything else.' },
+      { ca: 'Nou article d’ajuda: «Extensions: mòduls opcionals», amb com fer-ne una de nova.', es: 'Nuevo artículo de ayuda: «Extensiones: módulos opcionales», con cómo hacer una nueva.', en: 'New help article: “Extensions: optional modules”, including how to make a new one.' },
+    ],
+  },
+  {
     data: '2026-10-28',
     titol: { ca: 'Nou nom, icona i logotip: IAQ Gest', es: 'Nuevo nombre, icono y logotipo: IAQ Gest', en: 'New name, icon and logo: IAQ Gest' },
     punts: [

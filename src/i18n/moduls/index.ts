@@ -11,7 +11,8 @@ import * as disseny from './disseny.ts';
 import * as agent from './agent.ts';
 import * as ajuda from './ajuda.ts';
 import * as assistent from './assistent.ts';
+import * as extensions from './extensions.ts';
 
-const MODULS = [socis, governanca, tresoreria, activitats, operacions, comunitat, subvencions, fiscal, donatius, disseny, agent, ajuda, assistent];
+const MODULS = [socis, governanca, tresoreria, activitats, operacions, comunitat, subvencions, fiscal, donatius, disseny, agent, ajuda, assistent, extensions];
 export const modulsEs: Record<string, string> = Object.assign({}, ...MODULS.map((m) => m.es));
 export const modulsEn: Record<string, string> = Object.assign({}, ...MODULS.map((m) => m.en));

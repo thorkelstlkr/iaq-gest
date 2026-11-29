@@ -32,6 +32,7 @@ import { subvencionsRouter } from './routes/subvencions.ts';
 import { fiscalRouter } from './routes/fiscal.ts';
 import { donatiusRouter } from './routes/donatius.ts';
 import { iniciaCopiesAutomatiques } from './copies.ts';
+import { apiExtensions, carregaExtensions, extensionsRouter, llegeixPaquet, uiExtensions } from './extensions.ts';
 
 const app = express();
 app.disable('x-powered-by');
@@ -44,6 +45,7 @@ app.use((_req, res, next) => {
   res.setHeader('Content-Security-Policy', "frame-ancestors 'self'; base-uri 'self'; object-src 'none'");
   next();
 });
+app.post('/api/extensions', llegeixPaquet); // els paquets d'extensions poden passar dels 2 MB
 app.use(express.json({ limit: '2mb' }));
 app.use(traduccioErrors);
 // Origen de cada petició (persona o agent d'IA), per a les regles que ho tenen en compte.
@@ -84,9 +86,14 @@ app.use('/api/config/correu', permet('config'), correuRouter);
 app.use('/api/config/copia-seguretat', permet('config'));
 app.use('/api/config/acces-remot', permet('config'), accesRemotRouter);
 app.use('/api/config', permet('config', 'tothom'), configRouter);
+app.use('/api/extensions', extensionsRouter); // mòduls opcionals instal·lats a part (server/extensions.ts)
+app.use('/api/ext/:id', apiExtensions);
 app.use('/api', (_req, res) => {
   res.status(404).json({ error: 'Ruta no trobada.' });
 });
+
+// Interfície de les extensions instal·lades.
+app.use('/ext/:id', uiExtensions);
 
 // En producció, el mateix servidor serveix la interfície compilada.
 const dist = resolve('dist');
@@ -102,6 +109,7 @@ app.use(errorHandler);
 // o amb la variable HOST (que mana sobre la configuració). Cal reiniciar el programa perquè s'apliqui.
 const HOST = process.env.HOST ?? (getConfig('acces_xarxa') === '1' ? '0.0.0.0' : '127.0.0.1');
 const PORT = Number(process.env.PORT ?? 3000);
+await carregaExtensions();
 app.listen(PORT, HOST, () => {
   console.log(`${getConfig('nom') || 'Gestió de l’associació'}  →  http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`);
   console.log(`Base de dades: ${DB_PATH}`);

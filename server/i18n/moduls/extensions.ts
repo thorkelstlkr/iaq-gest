@@ -1,0 +1,36 @@
+// Missatges del servidor de les extensions: català → castellà / anglès.
+export const es: Record<string, string> = {
+  'El paquet no té manifest.': 'El paquete no tiene manifiesto.',
+  "L'identificador de l'extensió no és vàlid.": 'El identificador de la extensión no es válido.',
+  "L'extensió no té nom.": 'La extensión no tiene nombre.',
+  "La versió de l'extensió no és vàlida.": 'La versión de la extensión no es válida.',
+  "El mòdul de permisos de l'extensió no és vàlid.": 'El módulo de permisos de la extensión no es válido.',
+  "Els mòduls de lectura de l'extensió no són vàlids.": 'Los módulos de lectura de la extensión no son válidos.',
+  "El fitxer del servidor de l'extensió no és vàlid.": 'El fichero del servidor de la extensión no es válido.',
+  "Les entrades de menú de l'extensió no són vàlides.": 'Las entradas de menú de la extensión no son válidas.',
+  'Aquesta extensió necessita la versió {0} del programa o una de posterior.': 'Esta extensión necesita la versión {0} del programa o una posterior.',
+  'Aquest fitxer no és una extensió del programa (.iaqext).': 'Este fichero no es una extensión del programa (.iaqext).',
+  'El paquet conté un fitxer no permès: {0}': 'El paquete contiene un fichero no permitido: {0}',
+  'El fitxer {0} del paquet no és vàlid.': 'El fichero {0} del paquete no es válido.',
+  'Al paquet hi falta el fitxer {0}.': 'Al paquete le falta el fichero {0}.',
+  'Aquesta extensió no està instal·lada.': 'Esta extensión no está instalada.',
+  'Aquesta extensió no està instal·lada o està desactivada.': 'Esta extensión no está instalada o está desactivada.',
+};
+
+export const en: Record<string, string> = {
+  'El paquet no té manifest.': 'The package has no manifest.',
+  "L'identificador de l'extensió no és vàlid.": 'The extension identifier is not valid.',
+  "L'extensió no té nom.": 'The extension has no name.',
+  "La versió de l'extensió no és vàlida.": 'The extension version is not valid.',
+  "El mòdul de permisos de l'extensió no és vàlid.": 'The extension permission module is not valid.',
+  "Els mòduls de lectura de l'extensió no són vàlids.": 'The extension read-only modules are not valid.',
+  "El fitxer del servidor de l'extensió no és vàlid.": 'The extension server file is not valid.',
+  "Les entrades de menú de l'extensió no són vàlides.": 'The extension menu entries are not valid.',
+  'Aquesta extensió necessita la versió {0} del programa o una de posterior.': 'This extension needs version {0} of the program or later.',
+  'Aquest fitxer no és una extensió del programa (.iaqext).': 'This file is not an extension for the program (.iaqext).',
+  'El paquet conté un fitxer no permès: {0}': 'The package contains a file that is not allowed: {0}',
+  'El fitxer {0} del paquet no és vàlid.': 'The file {0} in the package is not valid.',
+  'Al paquet hi falta el fitxer {0}.': 'The package is missing the file {0}.',
+  'Aquesta extensió no està instal·lada.': 'This extension is not installed.',
+  'Aquesta extensió no està instal·lada o està desactivada.': 'This extension is not installed or is disabled.',
+};

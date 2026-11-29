@@ -2003,6 +2003,125 @@ If your program was set up from the source code and opens with Iniciar.bat, it i
     },
   },
   {
+    id: 'extensions',
+    seccio: 'sistema',
+    titol: { ca: 'Extensions: mòduls opcionals', es: 'Extensiones: módulos opcionales', en: 'Extensions: optional modules' },
+    resum: {
+      ca: 'Com instal·lar, desactivar i desinstal·lar mòduls que no formen part del programa, i com se\'n fa un de nou.',
+      es: 'Cómo instalar, desactivar y desinstalar módulos que no forman parte del programa, y cómo se hace uno nuevo.',
+      en: 'How to install, disable and uninstall modules that are not part of the program, and how to make a new one.',
+    },
+    rutes: ['/extensions'],
+    paraules: ['extensió', 'extensión', 'extension', 'mòdul', 'módulo', 'module', 'plugin', 'complement', 'iaqext', 'instal·lar', 'instalar', 'install', 'arxiu', 'archivo', 'archive'],
+    cos: {
+      ca: `Cada entitat és diferent. Algunes necessiten una eina que només té sentit per a elles (un arxiu musical, el catàleg d'una biblioteca, el registre d'un banc de temps…). En lloc d'afegir-ho tot al programa, aquestes eines es fan com a **extensions**: mòduls opcionals que s'instal·len a part i que només té qui els vol.
+
+# Instal·lar una extensió
+
+1. Aconsegueix el fitxer de l'extensió, que acaba en **.iaqext** (te'l donarà qui l'ha fet).
+2. Ves a [Configuració](/configuracio), pestanya **Extensions**.
+3. Clica **Instal·la una extensió…**, tria el fitxer i confirma.
+
+L'extensió queda en marxa a l'instant i les seves pàgines surten al menú lateral, normalment dins el grup que li toca (per exemple, **Activitats i difusió**) o en un grup nou anomenat **Extensions**. No cal reiniciar el programa.
+
+Per actualitzar una extensió, instal·la'n la versió nova de la mateixa manera: substitueix l'anterior i en conserva les dades.
+
+# Qui la pot fer servir
+
+Cada extensió diu a quina part del programa pertany (socis, economia, activitats…) i només la veuen els perfils que hi tenen accés, igual que la resta de pantalles. Instal·lar-ne i desinstal·lar-ne és cosa del perfil **Administració**.
+
+# Desactivar i desinstal·lar
+
+- **Desactiva** l'amaga del menú i n'atura el funcionament, però la deixa instal·lada. **Activa** la torna a engegar.
+- **Desinstal·la** n'esborra els fitxers. Les dades que hagi desat es queden a la base de dades: si mai la tornes a instal·lar, ho recuperaràs tot.
+
+Les dades de les extensions van a la mateixa base de dades que la resta i, per tant, també a les [còpies de seguretat](/ajuda/copies-seguretat). Els fitxers de l'extensió es guarden a la subcarpeta **extensions** de la carpeta de dades.
+
+# Seguretat
+
+Una extensió és un programa: funciona dins IAQ Gest i pot llegir i modificar les dades de l'entitat. Instal·leu-ne **només de fonts de confiança**, com faríeu amb qualsevol altre programa.
+
+# Fer una extensió nova
+
+Un fitxer .iaqext és un JSON amb un **manifest** (identificador, nom, versió, part del programa i entrades del menú) i els fitxers de l'extensió:
+
+- **servidor.mjs** (opcional) exporta una funció registra() que rep la base de dades i un encaminador, i hi crea les seves taules i les seves rutes. L'API queda a /api/ext/«id»/….
+- **ui/** (opcional) són les pàgines, que el programa mostra dins la seva finestra. Si inclouen /iaq-extensio.js, agafen l'aspecte del programa i poden fer servir IAQ.get(), IAQ.post()…
+
+Trobareu el detall al codi del programa (server/extensions.ts i public/iaq-extensio.js).`,
+      es: `Cada entidad es diferente. Algunas necesitan una herramienta que solo tiene sentido para ellas (un archivo musical, el catálogo de una biblioteca, el registro de un banco de tiempo…). En lugar de añadirlo todo al programa, estas herramientas se hacen como **extensiones**: módulos opcionales que se instalan aparte y que solo tiene quien los quiere.
+
+# Instalar una extensión
+
+1. Consigue el fichero de la extensión, que acaba en **.iaqext** (te lo dará quien la ha hecho).
+2. Ve a [Configuración](/configuracio), pestaña **Extensiones**.
+3. Pulsa **Instalar una extensión…**, elige el fichero y confirma.
+
+La extensión queda en marcha al instante y sus páginas aparecen en el menú lateral, normalmente dentro del grupo que le toca (por ejemplo, **Actividades y difusión**) o en un grupo nuevo llamado **Extensiones**. No hace falta reiniciar el programa.
+
+Para actualizar una extensión, instala su versión nueva de la misma manera: sustituye la anterior y conserva sus datos.
+
+# Quién la puede usar
+
+Cada extensión indica a qué parte del programa pertenece (socios, economía, actividades…) y solo la ven los perfiles que tienen acceso a ella, igual que el resto de pantallas. Instalar y desinstalar extensiones es cosa del perfil **Administración**.
+
+# Desactivar y desinstalar
+
+- **Desactivar** la oculta del menú y detiene su funcionamiento, pero la deja instalada. **Activar** la vuelve a poner en marcha.
+- **Desinstalar** borra sus ficheros. Los datos que haya guardado se quedan en la base de datos: si algún día la vuelves a instalar, lo recuperarás todo.
+
+Los datos de las extensiones van a la misma base de datos que el resto y, por tanto, también a las [copias de seguridad](/ajuda/copies-seguretat). Los ficheros de la extensión se guardan en la subcarpeta **extensions** de la carpeta de datos.
+
+# Seguridad
+
+Una extensión es un programa: funciona dentro de IAQ Gest y puede leer y modificar los datos de la entidad. Instalad **solo extensiones de fuentes de confianza**, como haríais con cualquier otro programa.
+
+# Hacer una extensión nueva
+
+Un fichero .iaqext es un JSON con un **manifiesto** (identificador, nombre, versión, parte del programa y entradas del menú) y los ficheros de la extensión:
+
+- **servidor.mjs** (opcional) exporta una función registra() que recibe la base de datos y un enrutador, y crea en ella sus tablas y sus rutas. La API queda en /api/ext/«id»/….
+- **ui/** (opcional) son las páginas, que el programa muestra dentro de su ventana. Si incluyen /iaq-extensio.js, toman el aspecto del programa y pueden usar IAQ.get(), IAQ.post()…
+
+Encontraréis el detalle en el código del programa (server/extensions.ts y public/iaq-extensio.js).`,
+      en: `Every organisation is different. Some need a tool that only makes sense for them (a music archive, a library catalogue, a time-bank log…). Instead of adding everything to the program, these tools are built as **extensions**: optional modules that are installed separately and that only those who want them have.
+
+# Installing an extension
+
+1. Get the extension file, which ends in **.iaqext** (whoever made it will give it to you).
+2. Go to [Settings](/configuracio), **Extensions** tab.
+3. Click **Install an extension…**, choose the file and confirm.
+
+The extension starts straight away and its pages appear in the side menu, usually inside the group they belong to (for example, **Activities and outreach**) or in a new group called **Extensions**. There is no need to restart the program.
+
+To update an extension, install its new version the same way: it replaces the old one and keeps its data.
+
+# Who can use it
+
+Each extension says which part of the program it belongs to (members, finances, activities…) and only the profiles with access to that part can see it, just like any other screen. Installing and uninstalling extensions is up to the **Administration** profile.
+
+# Disabling and uninstalling
+
+- **Disable** hides it from the menu and stops it, but leaves it installed. **Enable** starts it again.
+- **Uninstall** deletes its files. The data it saved stays in the database: if you ever install it again, you get everything back.
+
+Extension data lives in the same database as everything else, so it is also included in the [backups](/ajuda/copies-seguretat). The extension files are kept in the **extensions** subfolder of the data folder.
+
+# Security
+
+An extension is a program: it runs inside IAQ Gest and can read and change the organisation's data. **Only install extensions from sources you trust**, as you would with any other program.
+
+# Making a new extension
+
+An .iaqext file is a JSON file with a **manifest** (identifier, name, version, part of the program and menu entries) and the extension's files:
+
+- **servidor.mjs** (optional) exports a registra() function that receives the database and a router, and creates its tables and routes. Its API is at /api/ext/«id»/….
+- **ui/** (optional) holds the pages, which the program shows inside its window. If they include /iaq-extensio.js, they take on the program's look and can use IAQ.get(), IAQ.post()…
+
+The details are in the program's code (server/extensions.ts and public/iaq-extensio.js).`,
+    },
+  },
+  {
     id: 'seguretat',
     seccio: 'sistema',
     titol: { ca: 'Seguretat i accés', es: 'Seguridad y acceso', en: 'Security and access' },

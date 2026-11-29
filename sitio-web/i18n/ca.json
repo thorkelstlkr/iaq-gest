@@ -137,5 +137,8 @@
  "licencia MIT": "llicència MIT",
  ". Creado por la Associació I ara qué? (Pollença, Mallorca).": ". Creat per l'Associació I ara qué? (Pollença, Mallorca).",
  "Descargas": "Descàrregues",
- "Una persona consulta IAQ Gest en el móvil en una terraza, junto a un café y una libreta con la planificación de la asociación": "Una persona consulta IAQ Gest al mòbil en una terrassa, al costat d'un cafè i una llibreta amb la planificació de l'associació"
+ "Una persona consulta IAQ Gest en el móvil en una terraza, junto a un café y una libreta con la planificación de la asociación": "Una persona consulta IAQ Gest al mòbil en una terrassa, al costat d'un cafè i una llibreta amb la planificació de l'associació",
+ "Extensiones opcionales: módulos propios que cada entidad instala solo si los necesita": "Extensions opcionals: mòduls propis que cada entitat instal·la només si els necessita",
+ "¿Se puede ampliar con funciones propias de mi entidad?": "Es pot ampliar amb funcions pròpies de la meva entitat?",
+ "Sí. Las extensiones son módulos opcionales que no forman parte del programa: se instalan desde Configuración con un fichero .iaqext (por ejemplo, el archivo o el catálogo propio de una entidad) y añaden sus páginas al menú. Cada entidad instala solo las que necesita, y cualquiera puede crear una nueva.": "Sí. Les extensions són mòduls opcionals que no formen part del programa: s’instal·len des de Configuració amb un fitxer .iaqext (per exemple, l’arxiu o el catàleg propi d’una entitat) i afegeixen les seves pàgines al menú. Cada entitat instal·la només les que necessita, i qualsevol en pot crear una de nova."
 }

@@ -7,7 +7,8 @@ import * as comunitat from './comunitat.ts';
 import * as subvencions from './subvencions.ts';
 import * as fiscal from './fiscal.ts';
 import * as donatius from './donatius.ts';
+import * as extensions from './extensions.ts';
 
-const MODULS = [socis, governanca, tresoreria, activitats, operacions, comunitat, subvencions, fiscal, donatius];
+const MODULS = [socis, governanca, tresoreria, activitats, operacions, comunitat, subvencions, fiscal, donatius, extensions];
 export const modulsEs: Record<string, string> = Object.assign({}, ...MODULS.map((m) => m.es));
 export const modulsEn: Record<string, string> = Object.assign({}, ...MODULS.map((m) => m.en));

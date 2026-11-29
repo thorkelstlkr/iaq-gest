@@ -434,7 +434,7 @@ CREATE TABLE IF NOT EXISTS comunicacions (
 // ---------- Migracions d'esquema ----------
 
 /** Afegeix una columna a una taula existent si encara no hi és. */
-function afegeixColumna(taula: string, columna: string, definicio: string) {
+export function afegeixColumna(taula: string, columna: string, definicio: string) {
   const cols = db.prepare(`PRAGMA table_info(${taula})`).all() as { name: string }[];
   if (!cols.some((c) => c.name === columna)) db.exec(`ALTER TABLE ${taula} ADD COLUMN ${columna} ${definicio}`);
 }
